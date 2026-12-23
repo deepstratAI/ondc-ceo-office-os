@@ -1,4 +1,3 @@
-import * as XLSX from 'xlsx';
 import { SEED_CONTACTS } from '../data/crmSeed';
 
 const CRM_STORAGE_KEY = 'ondc_ceo_office_os_contacts_v1';
@@ -42,6 +41,7 @@ export async function parseUploadedContactFile(file) {
   const lower = name.toLowerCase();
 
   if (lower.endsWith('.xlsx') || lower.endsWith('.xls')) {
+    const XLSX = await import('xlsx');
     const buffer = await file.arrayBuffer();
     const wb = XLSX.read(buffer, { type: 'array' });
     const sheetsText = wb.SheetNames.map((sheetName) => {
@@ -55,7 +55,8 @@ export async function parseUploadedContactFile(file) {
   return { fileName: name, rawText: text };
 }
 
-export function exportContactsToExcel(contacts, filePrefix = 'ondc-stakeholder-directory', excluded = []) {
+export async function exportContactsToExcel(contacts, filePrefix = 'ondc-stakeholder-directory', excluded = []) {
+  const XLSX = await import('xlsx');
   const wb = XLSX.utils.book_new();
 
   const mainRows = contacts.map((c) => ({
