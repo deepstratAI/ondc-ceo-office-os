@@ -40,3 +40,16 @@ export function runRiskRadar({ tasks }) {
 export function runPrereadAgent({ tasks, focusVertical }) {
   return postJson('/api/agent/preread', { tasks, focusVertical });
 }
+
+// Stakeholder Directory Assistants
+export function runCrmIngest({ rawText, fileName, teamSource, existingContacts }) {
+  return postJson('/api/agent/crm-ingest', { rawText, fileName, teamSource, existingContacts });
+}
+
+export function runCrmHygiene({ contacts }) {
+  return postJson('/api/agent/crm-hygiene', { contacts });
+}
+
+export function runCrmAudience({ prompt, mailingType, contacts }) {
+  return postJson('/api/agent/crm-audience', { prompt, mailingType, contacts });
+}

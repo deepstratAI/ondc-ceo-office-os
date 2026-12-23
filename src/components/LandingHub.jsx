@@ -51,20 +51,21 @@ export default function LandingHub({ navigate }) {
               <div className="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-800 border border-indigo-200 flex items-center justify-center">
                 <Users className="w-5 h-5" />
               </div>
-              <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200">
-                Coming Next
+              <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+                Active
               </span>
             </div>
             <div>
               <h2 className="text-lg font-bold text-slate-900">Stakeholder Directory</h2>
               <p className="text-xs text-slate-600 mt-1 leading-relaxed">
-                Central contact directory across government, network participants, board members,
-                investors, and media, with role-change checks and list segmentation.
+                One live contact directory across government, network participants, board members,
+                investors, and media. Import messy team files, catch role changes before emails
+                bounce, and export clean mailing lists.
               </p>
             </div>
           </div>
           <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-800 group-hover:text-indigo-600">
-            View Directory Blueprint <ArrowRight className="w-4 h-4" />
+            Open Stakeholder Directory <ArrowRight className="w-4 h-4" />
           </div>
         </button>
       </section>

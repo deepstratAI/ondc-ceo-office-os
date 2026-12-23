@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import Layout from './components/Layout';
 import LandingHub from './components/LandingHub';
 import TrackerApp from './components/tracker/TrackerApp';
-import StakeholdersPlaceholder from './components/StakeholdersPlaceholder';
+import StakeholdersApp from './components/stakeholders/StakeholdersApp';
 import { fetchHealth } from './utils/apiClient';
 
 function resolveRoute(pathname) {
@@ -35,7 +35,7 @@ export default function App() {
     <Layout route={route} navigate={navigate} health={health}>
       {route === 'hub' && <LandingHub navigate={navigate} health={health} />}
       {route === 'tracker' && <TrackerApp health={health} navigate={navigate} />}
-      {route === 'stakeholders' && <StakeholdersPlaceholder navigate={navigate} />}
+      {route === 'stakeholders' && <StakeholdersApp health={health} navigate={navigate} />}
     </Layout>
   );
 }
