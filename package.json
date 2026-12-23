@@ -1,0 +1,30 @@
+{
+  "name": "ondc-ceo-office-os",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "description": "ONDC MD & CEO's Office Workspace — Program Tracker & Stakeholder Directory",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test:agents": "node tests/verify-agents.mjs"
+  },
+  "dependencies": {
+    "clsx": "^2.1.1",
+    "jspdf": "^2.5.2",
+    "jspdf-autotable": "^3.8.4",
+    "lucide-react": "^0.511.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "recharts": "^2.15.3",
+    "tailwind-merge": "^3.0.1",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.0",
+    "@vitejs/plugin-react": "^4.4.1",
+    "tailwindcss": "^4.1.0",
+    "vite": "^6.3.5"
+  }
+}
