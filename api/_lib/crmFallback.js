@@ -477,10 +477,18 @@ export function fallbackCrmIngest({ rawText = '', fileName = '', teamSource = 'T
         if (byNameOrg) {
           const needsEmailFix = !isEmail(byNameOrg.email) && isEmail(emailLower);
           const hasNewNote = Boolean(p.remarks && !byNameOrg.notes?.includes(p.remarks));
-          const isStaleVip = fileName.toLowerCase().includes('ceo') && normKey(byNameOrg.name) === normKey('A. Raghavan');
+          const isInactiveOrReplaced = ['Moved Role', 'Retired', 'Vacant Post'].includes(byNameOrg.status);
 
-          if (isStaleVip) {
-            warnings.push(`Heads up: ${fileName} still lists A. Raghavan for Suryanagar Metro Rail. Check if Farida Contractor has taken over.`);
+          if (isInactiveOrReplaced) {
+            const activeReplacement = existingContacts.find(
+              (c) =>
+                c.id !== byNameOrg.id &&
+                c.status === 'Active' &&
+                normKey(c.organisation) === normKey(byNameOrg.organisation)
+            );
+            warnings.push(
+              `Heads up: ${fileName || 'Uploaded file'} still lists ${byNameOrg.name} (${byNameOrg.organisation}), who is marked "${byNameOrg.status}" in the directory.${activeReplacement ? ` Check if ${activeReplacement.name} has taken over.` : ''}`
+            );
             continue;
           }
 

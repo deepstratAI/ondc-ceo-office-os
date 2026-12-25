@@ -1807,10 +1807,10 @@ export const SEED_CONTACTS = [
 export const SAMPLE_TEAM_FILES = [
   {
     id: 'retail-q3',
-    label: '1. Retail Team Contacts (Q3)',
+    label: 'Messy Excel (.xlsx)',
     fileName: '1 Retail team contacts.xlsx',
     teamSource: 'Retail team',
-    description: 'Excel sheet with banner row, typos, moved staff, broken email, and 2 people in one cell.',
+    description: 'Sample: Retail Team Q3 (banner row, multi-person cell, typos, broken email, job move).',
     rawText: `Retail team contacts Q3 (pls use this one, not the old one)
 S.no,Co.,Person,Desig,mail id,remarks
 1,Tarang Grocers,rakesh venkat,CEO,Rakesh.Venkat@taranggrocers.example,
@@ -1829,10 +1829,10 @@ S.no,Co.,Person,Desig,mail id,remarks
   },
   {
     id: 'transit-export',
-    label: '2. Transit Team Export',
+    label: 'Headerless CSV',
     fileName: '2 Transit team export.csv',
     teamSource: 'Transit team',
-    description: 'Headerless CSV with shifted columns, a new Metro MD replacing A. Raghavan, and a vacant post.',
+    description: 'Sample: Transit Export (shifted columns, shared role-email turnover, vacant post).',
     rawText: `md@suryanagarmetro.example,Suryanagar Metro Rail,Farida Contractor,Managing Director,took over last month
 Suryanagar Municipal Corporation,Manas Tiwary,Commissioner,commissioner@suryanagarmc.example,
 Yamuna City Buses,Col. (Retd.) Arvind Rathi,General Manager,gm@yamunabuses.example,
@@ -1846,10 +1846,10 @@ Safar Pass App,Jatin Bedi,Co-founder,jatin@safarpass.example,`,
   },
   {
     id: 'marketing-notes',
-    label: '3. Marketing Team Notes',
+    label: 'Unstructured Notes',
     fileName: '3 Marketing team notes.txt',
     teamSource: 'Marketing',
-    description: 'Unstructured media dinner notes, email signatures, promotion, retirement, and an opt-out.',
+    description: 'Sample: Marketing Dinner (email signatures, promotion, retirement, opt-out).',
     rawText: `contacts from the media dinner + some cards I typed out, sorry for the format
 
 Nandini Rawal (she is Executive Editor now, not Senior Editor), The Commerce Ledger - nandini.rawal@commerceledger.example
@@ -1874,10 +1874,10 @@ ananya@nayadhandha.example <- this is Ananya Ghosh, she asked us to stop sending
   },
   {
     id: 'ceo-office-list',
-    label: "4. CEO's Office VIP List",
+    label: 'Short VIP List',
     fileName: '4 CEO_s office list.csv',
     teamSource: "CEO's office",
-    description: 'Short VIP list with stale MD name, initials (H. Bedi, Ayesha S.), and blank names to look up.',
+    description: "Sample: CEO's Office (initials, stale MD name, blank names to look up).",
     rawText: `Organisation,Role,Name
 Suryanagar Metro Rail,Managing Director,A. Raghavan
 Board of Directors,Independent Director,Ramesh Chandavar

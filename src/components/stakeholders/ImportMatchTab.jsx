@@ -93,32 +93,6 @@ export default function ImportMatchTab({ contacts, onCommitActions }) {
 
   return (
     <div className="space-y-5">
-      {/* Sample Team Files Bar */}
-      <div className="bg-white rounded-2xl border border-slate-200 p-5 space-y-3">
-        <div>
-          <h2 className="text-sm font-bold text-slate-900">Try with ONDC&apos;s 4 Sample Team Files</h2>
-          <p className="text-xs text-slate-500 mt-0.5">
-            Click any file below to test how the assistant handles messy headers, shifted columns, role changes, and free-text notes.
-          </p>
-        </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-          {SAMPLE_TEAM_FILES.map((s) => (
-            <button
-              key={s.id}
-              disabled={loading}
-              onClick={() => handleLoadSample(s)}
-              className="text-left p-3.5 rounded-xl border border-slate-200 hover:border-[#0F2942] hover:bg-slate-50 transition space-y-1.5 cursor-pointer disabled:opacity-50"
-            >
-              <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-900">
-                <FileSpreadsheet className="w-4 h-4 text-[#0F2942] shrink-0" />
-                <span className="truncate">{s.label}</span>
-              </div>
-              <p className="text-[11px] text-slate-500 leading-snug">{s.description}</p>
-            </button>
-          ))}
-        </div>
-      </div>
-
       {/* Upload or Paste Box */}
       <div className="bg-white rounded-2xl border border-slate-200 p-5 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -185,6 +159,32 @@ export default function ImportMatchTab({ contacts, onCommitActions }) {
             {error}
           </div>
         )}
+      </div>
+
+      {/* Sample Inputs Bar */}
+      <div className="bg-slate-50/70 rounded-2xl border border-slate-200 p-5 space-y-3">
+        <div>
+          <h2 className="text-xs font-semibold uppercase tracking-wide text-slate-600">Or test with a sample input</h2>
+          <p className="text-xs text-slate-500 mt-0.5">
+            Load any pre-loaded sample below to see how the assistant handles messy spreadsheets, headerless CSVs, free-text notes, and VIP lists.
+          </p>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          {SAMPLE_TEAM_FILES.map((s) => (
+            <button
+              key={s.id}
+              disabled={loading}
+              onClick={() => handleLoadSample(s)}
+              className="text-left p-3.5 rounded-xl bg-white border border-slate-200 hover:border-[#0F2942] hover:bg-slate-50 transition space-y-1.5 cursor-pointer disabled:opacity-50"
+            >
+              <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-900">
+                <FileSpreadsheet className="w-4 h-4 text-[#0F2942] shrink-0" />
+                <span className="truncate">{s.label}</span>
+              </div>
+              <p className="text-[11px] text-slate-500 leading-snug">{s.description}</p>
+            </button>
+          ))}
+        </div>
       </div>
 
       {/* Review Staging Queue */}

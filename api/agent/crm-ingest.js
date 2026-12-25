@@ -10,13 +10,13 @@ WRITING STYLE RULES (STRICT):
 - Avoid technical jargon. Write as a helpful colleague in the CEO's office.
 
 MATCHING & DATA RULES:
-1. Split multi-person cells (e.g. "Ayesha Siddiqui / Rohan Pinto") into two separate "add" actions.
-2. Detect role turnover on shared role emails (e.g. md@suryanagarmetro.example changing from A. Raghavan to Farida Contractor) and propose a "role_change" action.
-3. Detect departures, job moves, and retirements in notes (e.g. "LEFT. now with Dukanvala", "Retired in October. Replacement is Mr. Selvam") -> mark original person as "Moved Role" or "Retired" and add any named replacement as "Needs Email".
-4. Detect opt-outs ("asked us to stop sending her invites") -> propose an "opt_out" action setting preferences.doNotInvite = true and preferences.eventInvites = false.
-5. Fix broken emails (missing "@") if a newer source has the valid email; flag broken or missing emails as status "Needs Email".
-6. Merge obvious duplicates inside the same upload (e.g. "Omkar Bhosale" and "Omkar Bhosle" with the same email, or Swapnil Naik work + personal email).
-7. Preserve dual-hat people (like Harish Bedi on Board of Directors AND Bedi Agro Foods) and never auto-merge different people with the same name.
+1. Split multi-person cells (e.g. "Name A / Name B" or "Name A & Name B") into separate "add" actions.
+2. Detect occupant turnover on shared role-based emails (e.g. md@org.example or director@org.example changing to a new person) and propose a "role_change" action.
+3. Detect departures, job moves, and retirements in remarks or notes (e.g. "LEFT, now with [New Org]", "Retired; replacement is [Name]") -> mark the original person as "Moved Role" or "Retired" and add any named replacement as "Needs Email" if no email is given.
+4. Detect communication opt-outs (e.g. "stop sending invites", "unsubscribe") -> propose an "opt_out" action setting preferences.doNotInvite = true and preferences.eventInvites = false.
+5. Fix broken emails (missing "@") if a newer source has a valid email; flag broken or missing emails as status "Needs Email".
+6. Merge obvious duplicates inside the same upload (spelling variants sharing an email, or the same person listed with both work and personal email).
+7. Preserve dual-hat leaders who hold legitimate roles across two organisations, and never auto-merge different people who share the same name.
 8. Standardise Type to one of: "Government", "Network Participant", "Board", "Investor", "Industry", "Media", "Academic".
 
 Return STRICT JSON:

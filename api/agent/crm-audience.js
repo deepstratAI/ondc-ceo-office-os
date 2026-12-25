@@ -16,7 +16,7 @@ Return STRICT JSON:
   "summary": "1-2 plain sentences",
   "selectedIds": ["C001", "C004"],
   "heldBack": [
-    { "id": "C018", "name": "Ananya Ghosh", "organisation": "Naya Dhandha News", "email": "ananya@nayadhandha.example", "reason": "Asked not to receive event invitations." }
+    { "id": "C001", "name": "Contact Name", "organisation": "Organisation Name", "email": "contact@organisation.example", "reason": "Asked not to receive event invitations." }
   ],
   "draftSubject": "Email subject line",
   "draftBody": "Plain-text email body ready to copy"
